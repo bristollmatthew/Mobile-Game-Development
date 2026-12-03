@@ -11,7 +11,9 @@ It is worth noting that this was done by Richard Davis and is not withstanding o
 AI Code should only be used in a testing environement.
 
 GlyphMatrix.cs
+
 GlyphBridge.Java
+
 Android manifext.xml
 
 GlyphCameraSource.cs -> Was initially coded with AI but Rewrote as it is within the realms of my own knowledge.
