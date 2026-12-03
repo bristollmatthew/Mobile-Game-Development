@@ -5,7 +5,7 @@ A Public Facing Mobile Development Project. Feel free to download the beta and t
 
 ## AI code:
 
-The AI generated code was done as to see if it was possible to inter-link Nothing 3's Glyph system to Unity.
+AI code was generated as to see if it was possible to inter-link Nothing 3's Glyph system to Unity.
 It is worth noting that this was done by Richard Davis and is not withstanding on my opinion on AI.
 
 AI Code should only be used in a testing environement.
