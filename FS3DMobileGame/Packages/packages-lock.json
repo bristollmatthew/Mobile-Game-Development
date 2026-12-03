@@ -1,5 +1,12 @@
 {
   "dependencies": {
+    "com.tsyk5.mobilehapticfeedback": {
+      "version": "https://github.com/tsyk5/MobileHapticFeedback.git?path=package/com.tsyk5.mobilehapticfeedback",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {},
+      "hash": "8893d50b2919a665b30d2972a7c3229c5392274c"
+    },
     "com.unity.ai.navigation": {
       "version": "2.0.16",
       "depth": 0,

@@ -1,12 +1,12 @@
+using System.Collections;
 using System.Linq;
 using TMPro;
+using tsyk5.MobileHapticFeedback;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.EnhancedTouch;
 using Touch = UnityEngine.InputSystem.EnhancedTouch.Touch;
 using TouchPhase = UnityEngine.InputSystem.TouchPhase;
-using System.Collections;
-
 
 public class DragShootScript : MonoBehaviour
 {
@@ -19,6 +19,10 @@ public class DragShootScript : MonoBehaviour
     public Color color;
     public int Score;
     public TMP_Text ScoreText;
+
+    public GameObject dieScore;
+    public TMP_Text DieScoreText;
+
     public Canvas MainCanvas;
     public GameObject Particle;
     public int stepmultiplier;
@@ -67,6 +71,8 @@ public class DragShootScript : MonoBehaviour
                     throw new InvalidDataSourceException("Error Getting SaveGame, No Save Game Found, Failed To Create New Save Game");
                 }*/
 
+
+
         EnhancedTouchSupport.Enable();
         Application.targetFrameRate = 60;
         touchDrag = inputActions.FindAction("TouchDrag");
@@ -80,6 +86,8 @@ public class DragShootScript : MonoBehaviour
         cam = Camera.main;
         lineRenderer = GetComponent<LineRenderer>();
         lineRenderer.enabled = false;
+
+        Screen.orientation = ScreenOrientation.LandscapeLeft;
 
         Screen.autorotateToLandscapeLeft = true;
         Screen.autorotateToLandscapeRight = true;
@@ -114,9 +122,11 @@ public class DragShootScript : MonoBehaviour
                 FloorNewColor = new Color(Random.Range(0.5f, 1f), Random.Range(0.5f, 1f), Random.Range(0.5f, 1f));
                 FloorOldColor = collision.gameObject.GetComponent<MeshRenderer>().material.color;
 
+                MobileHapticFeedback.PlayImpact(ImpactStyle.Medium);
+                MobileHapticFeedback.PlaySelection();
+ 
 
 
-                
 
 
                 StartCoroutine(collision.gameObject.GetComponent<GroundScript>().ColorChange(FloorOldColor, FloorNewColor));
@@ -167,8 +177,21 @@ public class DragShootScript : MonoBehaviour
         }
         else if (collision.gameObject.tag == "Destroyer")
         {
-            UnityEngine.SceneManagement.SceneManager.LoadScene("MainScene");
+            StartCoroutine(die());
         }
+    }
+
+
+    IEnumerator die()
+    {
+
+        MobileHapticFeedback.PlayImpact(intensity: 1f, sharpness: 0.5f, durationSec: 1);
+        MobileHapticFeedback.PlaySelection();
+        ScoreText.text = "";
+        dieScore.SetActive(true); ;
+        DieScoreText.text = "Your Final Score: " + Score;
+        yield return new WaitForSeconds(2);
+        UnityEngine.SceneManagement.SceneManager.LoadScene("MainScene");
     }
     private void OnTriggerEnter(Collider other)
     {
