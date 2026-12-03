@@ -77,10 +77,14 @@ public class DragShootScript : MonoBehaviour
         Application.targetFrameRate = 60;
         touchDrag = inputActions.FindAction("TouchDrag");
         GetComponent<Rigidbody>().mass = 1;
-        color = new Color(Random.Range(0.5f, 1f), Random.Range(0.5f, 1f), Random.Range(0.5f, 1f));
+        /*        color = new Color(Random.Range(0.5f, 1f), Random.Range(0.5f, 1f), Random.Range(0.5f, 1f));
+                GetComponent<MeshRenderer>().material.color = color;
+                GetComponent<LineRenderer>().material.color = color + new Color(0.1f,0.1f,0.1f, 0.5f);*/
+
+
+        color = new Color(1f, 1f, 1f);
         GetComponent<MeshRenderer>().material.color = color;
-        GetComponent<LineRenderer>().material.color = color + new Color(0.1f,0.1f,0.1f, 0.5f);
-        
+        GetComponent<LineRenderer>().material.color = color;
 
         rb = GetComponent<Rigidbody>();
         cam = Camera.main;
@@ -151,7 +155,7 @@ public class DragShootScript : MonoBehaviour
                 Color Platform1Color = Platform1.GetComponent<MeshRenderer>().material.color;
                 Color Platform2Color = Platform2.GetComponent<MeshRenderer>().material.color;
 
-                Color PlayerNewColor = new Color(((Platform1Color.r + Platform2Color.r) / 2f), ((Platform1Color.g + Platform2Color.g) / 2f), ((Platform1Color.b + Platform2Color.b) / 2f), 1f);
+/*                Color PlayerNewColor = new Color(((Platform1Color.r + Platform2Color.r) / 2f), ((Platform1Color.g + Platform2Color.g) / 2f), ((Platform1Color.b + Platform2Color.b) / 2f), 1f);
 
 
 
@@ -160,7 +164,7 @@ public class DragShootScript : MonoBehaviour
                 PlayerNewColor = new Color(Mathf.Clamp(PlayerNewColor.r,0.2f,1f),Mathf.Clamp(PlayerNewColor.g,0.2f,1f),Mathf.Clamp(PlayerNewColor.b,0.2f,1f));
 
                 GetComponent<MeshRenderer>().material.color = PlayerNewColor;
-                GetComponent<LineRenderer>().material.color = PlayerNewColor + new Color(0.1f, 0.1f, 0.1f, 0.5f);
+                GetComponent<LineRenderer>().material.color = PlayerNewColor + new Color(0.1f, 0.1f, 0.1f, 0.5f);*/
 
 
 
