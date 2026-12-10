@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Linq;
 using TMPro;
@@ -5,6 +6,7 @@ using tsyk5.MobileHapticFeedback;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.EnhancedTouch;
+using UnityEngine.SocialPlatforms.Impl;
 using Touch = UnityEngine.InputSystem.EnhancedTouch.Touch;
 using TouchPhase = UnityEngine.InputSystem.TouchPhase;
 
@@ -30,11 +32,12 @@ public class DragShootScript : MonoBehaviour
     public GameObject Platform1;
     public GameObject Platform2;
 
-
+    public GameObject Scroll;
 
 
     private bool shootingDisabled = false;
     private bool grounded = true;
+    private bool hasDied;
     private Rigidbody rb;
     private Camera cam;
     private Vector3 startPoint;
@@ -61,6 +64,7 @@ public class DragShootScript : MonoBehaviour
 
     private void Awake()
     {
+
         EnhancedTouchSupport.Enable();
     }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -72,12 +76,12 @@ public class DragShootScript : MonoBehaviour
                 }*/
 
 
-
+        hasDied = false;
         EnhancedTouchSupport.Enable();
         Application.targetFrameRate = 60;
         touchDrag = inputActions.FindAction("TouchDrag");
         GetComponent<Rigidbody>().mass = 1;
-        color = new Color(Random.Range(0.5f, 1f), Random.Range(0.5f, 1f), Random.Range(0.5f, 1f));
+        color = new Color(UnityEngine.Random.Range(0.5f, 1f), UnityEngine.Random.Range(0.5f, 1f), UnityEngine.Random.Range(0.5f, 1f));
         GetComponent<MeshRenderer>().material.color = color;
         GetComponent<LineRenderer>().material.color = color + new Color(0.1f,0.1f,0.1f, 0.5f);
         
@@ -119,7 +123,7 @@ public class DragShootScript : MonoBehaviour
                 main.maxParticles = Score * 2;
                 Instantiate(Particle, this.transform.position - new Vector3(0f, 0.5f, 4f), new Quaternion(0, -180, 0, 0));
 
-                FloorNewColor = new Color(Random.Range(0.5f, 1f), Random.Range(0.5f, 1f), Random.Range(0.5f, 1f));
+                FloorNewColor = new Color(UnityEngine.Random.Range(0.5f, 1f), UnityEngine.Random.Range(0.5f, 1f), UnityEngine.Random.Range(0.5f, 1f));
                 FloorOldColor = collision.gameObject.GetComponent<MeshRenderer>().material.color;
 
                 MobileHapticFeedback.PlayImpact(ImpactStyle.Medium);
@@ -169,7 +173,7 @@ public class DragShootScript : MonoBehaviour
             {
                 LastCollidedObject = collision.gameObject;
                 FloorOldColor = collision.gameObject.GetComponent<MeshRenderer>().materials.ElementAt(0).color;
-                FloorNewColor = new Color(Random.Range(0.5f, 1f), Random.Range(0.5f, 1f), Random.Range(0.5f, 1f));
+                FloorNewColor = new Color(UnityEngine.Random.Range(0.5f, 1f), UnityEngine.Random.Range(0.5f, 1f), UnityEngine.Random.Range(0.5f, 1f));
                 StartCoroutine(collision.gameObject.GetComponent<GroundScript>().ColorChange(FloorOldColor, FloorNewColor));
             }
 
@@ -184,14 +188,20 @@ public class DragShootScript : MonoBehaviour
 
     IEnumerator die()
     {
+        if (!hasDied)
+        {
+            hasDied = true;
 
-        MobileHapticFeedback.PlayImpact(intensity: 1f, sharpness: 0.5f, durationSec: 1);
-        MobileHapticFeedback.PlaySelection();
-        ScoreText.text = "";
-        dieScore.SetActive(true); ;
-        DieScoreText.text = "Your Final Score: " + Score;
-        yield return new WaitForSeconds(2);
-        UnityEngine.SceneManagement.SceneManager.LoadScene("MainScene");
+            SavegamePointer.UpdateTopScores(Score);
+            MobileHapticFeedback.PlayImpact(intensity: 1f, sharpness: 0.5f, durationSec: 1);
+            MobileHapticFeedback.PlaySelection();
+            ScoreText.text = "";
+            dieScore.SetActive(true); ;
+            DieScoreText.text = "Your Final Score: " + Score;
+            yield return new WaitForSeconds(2);
+            UnityEngine.SceneManagement.SceneManager.LoadScene("MainScene");
+        }
+
     }
     private void OnTriggerEnter(Collider other)
     {
@@ -243,6 +253,7 @@ public class DragShootScript : MonoBehaviour
                 {
                     lineRenderer.enabled = true;
                     ShowTrajectory(lineDirection * power);
+                    Scroll.SetActive(false);
                 }
             }
 
